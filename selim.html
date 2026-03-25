@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Selim Kurban Geri Sayımı</title>
+    <style>
+        body { background: #1a1a1a; color: white; font-family: sans-serif; text-align: center; padding-top: 50px; }
+        #countdown { font-size: 3em; color: #4CAF50; }
+    </style>
+</head>
+<body>
+    <h1>Selim Gurban Bayramı Geri Sayımı</h1>
+    <div id="countdown">Yükleniyor...</div>
+    <script>
+        var target = new Date("May 27, 2026 00:00:00").getTime();
+        var x = setInterval(function() {
+            var now = new Date().getTime();
+            var diff = target - now;
+            var d = Math.floor(diff / (1000 * * 60 * 60 * 24));
+            var h = Math.floor((diff % (1000 * * 60 * 60 * 24)) / (1000 * 60 * 60));
+            var m = Math.floor((diff % (1000 *;
+            
+            * 60 * 60)) / (1000 * 60));
+            var s = Math.floor((diff % (1000 * * 60)) / 1000);
+            document.getElementById("countdown").innerHTML = d + " gün " + h + " saat " + m + " dakika " + s + " saniye ";
+            if (diff < 0) { clearInterval(x); document.getElementById("countdown").innerHTML = "Bayramınız Kutlu Olsun!"; }
+        }, 1000);
+    </script>
+</body>
+</html>
